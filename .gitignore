@@ -14,3 +14,9 @@ __pycache__/
 
 # Country CVs are sent directly to employers, not hosted
 cv/*_CV_*.pdf
+
+# LinkedIn drafts are private notes
+linkedin/
+
+# GitHub profile README is its own repo (Aura-run/Aura-run)
+github-profile/
