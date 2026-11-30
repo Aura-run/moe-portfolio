@@ -1,0 +1,16 @@
+# Private or working material: never published
+_source/
+samples/
+cv/_build/
+cv/build_cv.py
+.claude/
+
+# OS and editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+__pycache__/
+
+# Country CVs are sent directly to employers, not hosted
+cv/*_CV_*.pdf
