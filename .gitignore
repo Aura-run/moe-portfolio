@@ -13,7 +13,7 @@ desktop.ini
 __pycache__/
 
 # Country CVs are sent directly to employers, not hosted
-cv/*_CV_*.pdf
+cv/Mohammed Taqatqa *.pdf
 
 # LinkedIn drafts are private notes
 linkedin/
