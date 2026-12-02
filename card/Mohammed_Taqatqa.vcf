@@ -1,0 +1,15 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Taqatqa;Mohammed;;;
+FN:Mohammed Taqatqa
+TITLE:Data Analyst / Data Scientist
+ORG:Aimware Labs
+TEL;TYPE=CELL,VOICE,PREF:+971556991137
+TEL;TYPE=CELL,VOICE:+966550371373
+TEL;TYPE=CELL,VOICE:+962797649830
+EMAIL;TYPE=INTERNET,PREF:taqatqa.mohammed@outlook.com
+URL:https://aura-run.github.io/moe-portfolio/
+item1.URL:https://www.linkedin.com/in/mohammed-taqatqa-2b9922219
+item1.X-ABLabel:LinkedIn
+NOTE:Portfolio and CV: https://aura-run.github.io/moe-portfolio/card/
+END:VCARD
