@@ -87,7 +87,13 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .lockup{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink-1);border-radius:var(--r-control)}
 .lockup svg{width:22px;height:22px}
 .lockup span{font-size:21px;font-weight:400;letter-spacing:-.04em;line-height:1}
-.status{display:inline-flex;align-items:center;gap:10px}
+.status{display:flex;align-items:center;gap:10px;margin-bottom:var(--s-2)}
+.toggle{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line-hairline);border-radius:var(--r-pill);background:var(--bg-surface-1)}
+.toggle button{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:0;background:none;color:var(--ink-3);cursor:pointer;
+  transition:background-color var(--dur-base) var(--ease-standard),color var(--dur-base) var(--ease-standard)}
+.toggle button[aria-pressed="true"]{background:var(--ink-1);color:var(--bg-base)}
+.toggle svg{width:14px;height:14px}
+@media (hover:hover){.toggle button:hover{color:var(--ink-1)}.toggle button[aria-pressed="true"]:hover{color:var(--bg-base)}}
 .status i{width:6px;height:6px;border-radius:50%;background:var(--ink-1);animation:pulse 2.4s var(--ease-standard) infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
 
@@ -170,7 +176,7 @@ footer{display:flex;justify-content:space-between;gap:var(--s-4);margin-top:var(
 @media (prefers-reduced-motion:reduce){
   .js .rise{animation:none;opacity:1;transform:none}
   .status i{animation:none}
-  .btn,.row,.photo canvas{transition:none}
+  .btn,.row,.photo canvas,.toggle button{transition:none}
 }
 @media print{.grain,.scene{display:none}}
 </style>
@@ -189,7 +195,10 @@ footer{display:flex;justify-content:space-between;gap:var(--s-4);margin-top:var(
       </svg>
       <span>taqatqa</span>
     </a>
-    <span class="status mono mono-xs"><i aria-hidden="true"></i>Available now</span>
+    <div class="toggle" role="group" aria-label="Colour theme">
+      <button type="button" data-theme-set="light" aria-pressed="false" aria-label="Light theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg></button>
+      <button type="button" data-theme-set="dark" aria-pressed="true" aria-label="Dark theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z"/></svg></button>
+    </div>
   </div>
 
   <section class="id rise" style="--i:1" aria-label="Mohammed Taqatqa">
@@ -198,6 +207,7 @@ footer{display:flex;justify-content:space-between;gap:var(--s-4);margin-top:var(
       <span class="initials mono" aria-hidden="true">MT</span>
     </button>
     <div>
+      <span class="status mono mono-xs"><i aria-hidden="true"></i>Available now</span>
       <span class="eyebrow mono mono-xs">Data Analyst / Data Scientist<br>Saudi Arabia · UAE · Jordan</span>
       <h1>Mohammed<br>Taqatqa</h1>
     </div>
@@ -256,6 +266,11 @@ footer{display:flex;justify-content:space-between;gap:var(--s-4);margin-top:var(
           <span class="txt"><span class="mono mono-xs">Phone · Saudi Arabia</span><strong>+966 55 037 1373</strong></span>
           <svg class="arr" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8 8 1M3 1h5v5"/></svg>
         </a>
+        <a class="row" href="tel:+962797649830">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+          <span class="txt"><span class="mono mono-xs">Phone · Jordan</span><strong>+962 79 764 9830</strong></span>
+          <svg class="arr" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8 8 1M3 1h5v5"/></svg>
+        </a>
       </div>
     </div>
 
@@ -283,15 +298,13 @@ footer{display:flex;justify-content:space-between;gap:var(--s-4);margin-top:var(
   var root = document.documentElement;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var meta = document.querySelector('meta[name="theme-color"]');
-  if (meta && root.getAttribute("data-theme") === "light") meta.setAttribute("content", "#ffffff");
-
   /* Pixel ribbon: same algorithm as the portfolio hero (js/site.js).
      Throttled to ~30fps, paused when off-screen or the tab is hidden,
      a single static frame under reduced motion. */
-  (function () {
+  var scene = (function () {
     var canvas = document.getElementById("scene");
-    if (!canvas || !canvas.getContext) return;
+    var noop = { refreshInk: function () {} };
+    if (!canvas || !canvas.getContext) return noop;
     var ctx = canvas.getContext("2d");
     var W = 0, H = 0, dpr = 1, cell = 9, ink = "255,255,255", visible = true, raf = 0, last = 0, t = 0;
 
@@ -349,7 +362,24 @@ footer{display:flex;justify-content:space-between;gap:var(--s-4);margin-top:var(
     }
     document.addEventListener("visibilitychange", function () { if (!document.hidden) start(); });
     start();
+    return { refreshInk: function () { readInk(); draw(t); } };
   })();
+
+  /* Theme: same storage key and behaviour as the portfolio, so the choice carries across both pages. */
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    document.querySelectorAll("[data-theme-set]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-theme-set") === theme));
+    });
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "light" ? "#ffffff" : "#000000");
+    try { localStorage.setItem("theme", theme); } catch (e) { /* storage unavailable: theme still applies for this visit */ }
+    scene.refreshInk();
+  }
+  document.querySelectorAll("[data-theme-set]").forEach(function (b) {
+    b.addEventListener("click", function () { applyTheme(b.getAttribute("data-theme-set")); });
+  });
+  applyTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark");
 
   /* Photo: resolves from coarse pixels to sharp; tap to replay. */
   (function () {
