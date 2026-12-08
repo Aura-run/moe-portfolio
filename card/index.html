@@ -127,10 +127,14 @@ h1{margin-top:var(--s-2);font-weight:500;font-size:40px;line-height:.98;letter-s
 .btn:active{transform:scale(.98)}
 .btn-primary{background:var(--ink-1);color:var(--bg-base)}
 .btn-secondary{border:1px solid var(--line-strong);color:var(--ink-1);background:color-mix(in srgb,var(--bg-base) 60%,transparent)}
+.btn-wa{grid-column:1/-1;min-height:56px;background:#25D366;color:#06210f;font-weight:700}
+.btn-wa svg.wa{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.btn-wa svg.go{width:9px;height:9px}
 @media (hover:hover){
   .btn:hover svg{transform:translate(1px,-1px)}
   .btn-primary:hover{background:color-mix(in srgb,var(--ink-1) 92%,transparent)}
   .btn-secondary:hover{border-color:var(--ink-1);background:var(--bg-surface-1)}
+  .btn-wa:hover{background:#3be07a}
 }
 
 /* Link rows: the portfolio card */
@@ -144,6 +148,8 @@ h1{margin-top:var(--s-2);font-weight:500;font-size:40px;line-height:.98;letter-s
 .row:active{transform:scale(.985)}
 .ico{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r-input);background:var(--bg-surface-2);color:var(--ink-1)}
 .ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ico[class*="c-"]{background:color-mix(in srgb,var(--c) 18%,var(--bg-surface-2));color:var(--c)}
+.c-li{--c:#4aa3ff}.c-mail{--c:#ff8a4c}.c-tel{--c:#34d399}.c-port{--c:#a78bfa}.c-cv{--c:#f472b6}.c-prod{--c:#facc15}
 .txt{flex:1;min-width:0}
 .txt .mono{display:block}
 .txt strong{display:block;margin-top:2px;font-weight:500;font-size:16px;line-height:1.3;letter-spacing:-.01em;color:var(--ink-1);overflow-wrap:break-word}
@@ -222,6 +228,7 @@ footer{display:flex;justify-content:space-between;gap:var(--s-4);margin-top:var(
   </section>
 
   <div class="cta rise" style="--i:4">
+    <a class="btn btn-wa" href="https://wa.me/962797649830?s=p" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg>WhatsApp me <svg class="go" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8 8 1M3 1h5v5"/></svg></a>
     <a class="btn btn-primary" href="../cv/Mohammed_Taqatqa_CV.pdf" download>Download CV <svg viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8 8 1M3 1h5v5"/></svg></a>
     <a class="btn btn-secondary" href="Mohammed_Taqatqa.vcf" type="text/vcard">Save contact</a>
   </div>
@@ -231,12 +238,12 @@ footer{display:flex;justify-content:space-between;gap:var(--s-4);margin-top:var(
       <span class="mono mono-xs">Work</span>
       <div class="rows">
         <a class="row" href="../">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h4"/></svg></span>
+          <span class="ico c-port" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h4"/></svg></span>
           <span class="txt"><span class="mono mono-xs">Portfolio</span><strong>Selected work &amp; case studies</strong></span>
           <svg class="arr" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8 8 1M3 1h5v5"/></svg>
         </a>
         <a class="row" href="../cv/Mohammed_Taqatqa_CV.pdf">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+          <span class="ico c-cv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
           <span class="txt"><span class="mono mono-xs">Curriculum vitae</span><strong>CV · PDF</strong></span>
           <svg class="arr" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8 8 1M3 1h5v5"/></svg>
         </a>
@@ -247,33 +254,28 @@ footer{display:flex;justify-content:space-between;gap:var(--s-4);margin-top:var(
       <span class="mono mono-xs">Connect</span>
       <div class="rows">
         <a class="row" href="https://www.linkedin.com/in/mohammed-taqatqa-2b9922219" target="_blank" rel="noopener">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg></span>
+          <span class="ico c-li" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg></span>
           <span class="txt"><span class="mono mono-xs">LinkedIn</span><strong>mohammed-taqatqa</strong></span>
           <svg class="arr" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8 8 1M3 1h5v5"/></svg>
         </a>
         <a class="row" href="mailto:taqatqa.mohammed@outlook.com">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <span class="ico c-mail" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
           <span class="txt"><span class="mono mono-xs">Email</span><strong class="fit">taqatqa.mohammed@<wbr>outlook.com</strong></span>
           <svg class="arr" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8 8 1M3 1h5v5"/></svg>
         </a>
         <a class="row" href="tel:+971556991137">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+          <span class="ico c-tel" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
           <span class="txt"><span class="mono mono-xs">Phone · UAE</span><strong>+971 55 699 1137</strong></span>
           <svg class="arr" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8 8 1M3 1h5v5"/></svg>
         </a>
         <a class="row" href="tel:+966550371373">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+          <span class="ico c-tel" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
           <span class="txt"><span class="mono mono-xs">Phone · Saudi Arabia</span><strong>+966 55 037 1373</strong></span>
           <svg class="arr" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8 8 1M3 1h5v5"/></svg>
         </a>
         <a class="row" href="tel:+962797649830">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+          <span class="ico c-tel" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
           <span class="txt"><span class="mono mono-xs">Phone · Jordan</span><strong>+962 79 764 9830</strong></span>
-          <svg class="arr" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8 8 1M3 1h5v5"/></svg>
-        </a>
-        <a class="row" href="https://wa.me/962797649830?s=p" target="_blank" rel="noopener">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg></span>
-          <span class="txt"><span class="mono mono-xs">WhatsApp</span><strong>Message me directly</strong></span>
           <svg class="arr" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8 8 1M3 1h5v5"/></svg>
         </a>
       </div>
@@ -283,7 +285,7 @@ footer{display:flex;justify-content:space-between;gap:var(--s-4);margin-top:var(
       <span class="mono mono-xs">Products</span>
       <div class="rows">
         <a class="row" href="https://aimware.ai" target="_blank" rel="noopener">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20 12 4l8 16M8 14h8"/></svg></span>
+          <span class="ico c-prod" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20 12 4l8 16M8 14h8"/></svg></span>
           <span class="txt"><span class="mono mono-xs">Aimware Labs · aimware.ai</span><strong>Eulen · VexaRx</strong></span>
           <svg class="arr" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 8 8 1M3 1h5v5"/></svg>
         </a>
